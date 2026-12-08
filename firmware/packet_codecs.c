@@ -28,7 +28,6 @@
 //
 //*****************************************************************************
 
-#include <string.h>
 #include "sp_vals.h"
 
 extern unsigned char *packet_buffer;
@@ -225,10 +224,10 @@ void encode_status_reply_packet (unsigned char device_id, unsigned char err, uns
   }
 
   // odd bytes MSBs
-  packet_buffer[14] = 0x80 
-                      | ((data[0]>>1) & 0x40) 
-                      | ((data[1]>>2) & 0x20) 
-                      | ((data[2]>>3) & 0x10) 
+  packet_buffer[14] = 0x80
+                      | ((data[0]>>1) & 0x40)
+                      | ((data[1]>>2) & 0x20)
+                      | ((data[2]>>3) & 0x10)
                       | ((data[3]>>4) & 0x08);
 
   packet_buffer[15] = data[0] | 0x80;
@@ -272,7 +271,7 @@ void encode_status_dib_reply_packet (unsigned char device_id, unsigned long bloc
   data[i++]  = blocks & 0xff; //block size 1
   data[i++]  = (blocks >> 8 ) & 0xff; //block size 2
   data[i++]  = (blocks >> 16 ) & 0xff ; //block size 3
-  data[i++] = 14; //ID string length - 14 chars
+  data[i++] = 11; //ID string length - 11 chars
   data[i++] = 'B';
   data[i++] = 'U';
   data[i++] = 'R';
@@ -330,7 +329,7 @@ void encode_status_dib_reply_packet (unsigned char device_id, unsigned long bloc
   packet_buffer[13] = 0x80|grpnum; //GRP7CNT - 3 grps of 7
 
   //odd bytes high bits
-  packet_buffer[14] = 0x80 
+  packet_buffer[14] = 0x80
                     | ((data[0]>> 1) & 0x40)
                     | ((data[1]>>2) & 0x20)
                     | ((data[2]>>3) & 0x10)

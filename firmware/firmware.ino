@@ -12,7 +12,7 @@
 // - followed by dumb disk drives.
 //
 // The code of this firmware is based on:
-// 
+//
 // - Apple //c Smartport Compact Flash adapter
 //      Written by Robert Justice <rjustice(at)internode.on.net>
 // - Ported to Arduino UNO with SD Card adapter
@@ -778,9 +778,9 @@ static void DumpPacket(unsigned char *buffer, unsigned char type) {
 static void FullPacketDump(unsigned char decoded) {
   int i;
   if (decoded == 0) {
-    Serial.print("Encoded packet:");
+    Serial.print(F("Encoded packet:"));
   } else {
-    Serial.print("Decoded packet:");
+    Serial.print(F("Decoded packet:"));
   }
   for (i = 0; i < 606; i++) {
     if (i % 8 == 0) {
@@ -795,6 +795,6 @@ static void FullPacketDump(unsigned char decoded) {
 
 static void dump(char *str, unsigned char i) {
   Serial.print(str);
-  Serial.print("= 0x");
+  Serial.print(F("= 0x"));
   Serial.println(i, HEX);
 }
